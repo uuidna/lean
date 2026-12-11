@@ -9,7 +9,7 @@ Lean publishing worker. Version **0.3.1**. Live **[https://lean.uuidna.com](http
 | Node | ≥ 22 |
 | Licence | CC BY-NC-ND 4.0 |
 | Cite | [CITATION.cff](CITATION.cff) |
-| Tests | 73/73 pass |
+| Tests | 76/76 pass |
 
 ## What you get
 
@@ -130,7 +130,7 @@ That is `tsc`, `vitepress build docs`, then `npx wrangler deploy`. Do not fill t
 
 ## Tests
 
-This generation: **73/73 pass**.
+This generation: **76/76 pass**.
 
 | Name | Formula | Value | Peer | Match |
 | --- | --- | --- | --- | --- |
