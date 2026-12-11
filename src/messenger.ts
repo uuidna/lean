@@ -9,7 +9,7 @@ import { QPU_VERSION } from './version.js'
 import {
   QPU_LICENCE_APEX, qpuLicenceCertificateOf, qpuLicenceHolds, qpuLicenceOf, type QpuLicenceEngine,
 } from './licence.js'
-import { STANDING, THEOREM_HOST } from './standing.js'
+import { STANDING, theoremHrefOf } from './standing.js'
 
 /** RFC 9562 §5.1 clock_seq — bits 66 through 79. Fourteen bits; fourteen VE faces. */
 export const QPU_CLOCK_SEQ_BITS = 14
@@ -21,7 +21,6 @@ export const QPU_MESSENGER_UUID = '6ba7b810-9dad-11d1-80b4-00c04fd430c8'
 
 const ORIGIN = `https://${QPU_HOST}`
 const UUID_RE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i
-const theoremHrefOf = (slug: string): string => new URL(slug, `${THEOREM_HOST}/`).href
 
 /** Fourteen messaging standards occupying VE faces. Each identity field is the uuid messenger. */
 export const QPU_MESSENGERS = [

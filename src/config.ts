@@ -1,6 +1,6 @@
 // config — one toolchain stamp for every replica. Host, worker name, and site title stay local.
 // Worker pins, VitePress hologram, Payload CMS editor. Same table. When never.
-import { ADDRESS_BITS, BASE, COINS, HANDLE_BITS, HANDLE_HEXBITS, HEXBIT_BITS, HEXBIT_STATES, MERKABA_VERTICES, QPU_DOORS, QPU_HOST, QPU_POINTS, RAYS, TETRA, TRINITY, VE_FACES, qpuSeatOf, qpuStarStrokeInverseOf, qpuStarStrokeOf } from './hologram.js'
+import { ADDRESS_BITS, BASE, COINS, HANDLE_BITS, HANDLE_HEXBITS, HEXBIT_BITS, HEXBIT_STATES, MERKABA_VERTICES, QPU_DOORS, QPU_HOST, QPU_INNER_HOST, QPU_POINTS, RAYS, TETRA, TRINITY, VE_FACES, qpuSeatOf, qpuStarStrokeInverseOf, qpuStarStrokeOf } from './hologram.js'
 import { qpuPwaHolds, qpuPwaOf } from './pwa.js'
 
 /** Worker toolchain only. A new name is a supply-chain change this constructor must surface. */
@@ -178,7 +178,7 @@ export const QPU_COMPATIBILITY_DATE = '2026-08-01'
 export const QPU_ASSETS = 'docs/.vitepress/dist'
 export const QPU_ASSETS_BINDING = 'ASSETS'
 /** Named door for this stamp. Occupancy 404s /config and satellites here. */
-export const QPU_CONFIG_HOST = 'qpu.uuidna.com'
+export const QPU_CONFIG_HOST = QPU_INNER_HOST
 
 export const QPU_TSCONFIG = {
   target: 'ES2022',

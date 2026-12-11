@@ -4,7 +4,7 @@ import './licence.js'
 import {
   HANDLE_HEXBITS, HEXBIT_STATES, QPU_POINTS, TETRA, VE_FACES, qpuFacesOf, qpuHexPageOf, qpuLicenceHostOf, qpuSeatOf,
 } from './hologram.js'
-import { LEAN_HOST, THEOREM_HOST, qpuStandingFilesOf, standingByFileOf } from './standing.js'
+import { LEAN_HOST, qpuStandingFilesOf, standingByFileOf, theoremHrefOf } from './standing.js'
 
 const stemOf = (file: string): string => file.replace(/\.lean$/i, '')
 
@@ -35,9 +35,7 @@ export const UNREAL_AXIOM_METHODS = LEAN_AXIOM_METHODS
 export const UNREAL_AXIOM_TRACKS = LEAN_AXIOM_TRACKS
 
 const LEAN = `${LEAN_HOST}/`
-const KERNEL = `${THEOREM_HOST}/`
 const leanHrefOf = (slug: string): string => new URL(slug, LEAN).href
-const theoremHrefOf = (slug: string): string => new URL(slug, KERNEL).href
 const glyphNameOf = (i: number): string => qpuHexPageOf(i % HEXBIT_STATES).glagolitic
 
 /** Lean axioms. Axiom empty. Census hrefs stay on uuidna.com. */
