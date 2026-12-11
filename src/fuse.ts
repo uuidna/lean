@@ -7,18 +7,9 @@ import {
   qpuFacesOf, qpuGatewaysHolds, qpuGatewaysOf, qpuLicenceHostOf, qpuRosetteOf, qpuSeatOf, qpuTwoNOf,
 } from './hologram.js'
 import { QPU_FUSE_DOMAINS, qpuSolidsOf } from './bindings/index.js'
-import { LEAN_HOST, QPU_USES, STANDING, THEOREM_HOST, qpuStandingFilesOf } from './standing.js'
+import { LEAN_HOST, namedHttpsOf, QPU_USES, qpuStandingFilesOf, STANDING, THEOREM_HOST } from './standing.js'
 import { qpuLeanCernOf } from './cern.js'
 import { qpuLeanPublicationsOf } from './publications.js'
-
-const namedHttpsOf = (host: string, path: string): string => {
-  if (!host.includes('.') || host.includes('*') || path.includes('*') || !path.startsWith('/')) {
-    throw new Error('fuse: named door only')
-  }
-  const u = new URL(path, `https://${host}/`)
-  if (u.protocol !== 'https:' || u.hostname !== host) throw new Error('fuse: named domain only')
-  return u.href
-}
 
 const hostOfHref = (href: string): string => new URL(href).hostname
 

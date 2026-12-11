@@ -4,21 +4,10 @@
 // Only Lean decides. Mint empty. Publish gate is conjunction. Invented false.
 import './licence.js'
 import { QPU_HOST, TRINITY, qpuLicenceHostOf, qpuSeatOf } from './hologram.js'
-import { STANDING, THEOREM_HOST, UUIDNA_DOI, UUIDNA_DOI_URL } from './standing.js'
+import { namedHttpsOf, STANDING, theoremHrefOf, UUIDNA_DOI, UUIDNA_DOI_URL } from './standing.js'
 
 const KERNEL_HOST = 'uuidna.com'
 const DOI_HOST = 'doi.org'
-
-const namedHttpsOf = (host: string, path: string): string => {
-  if (!host.includes('.') || host.includes('*') || path.includes('*') || !path.startsWith('/')) {
-    throw new Error('fuse: named door only')
-  }
-  const u = new URL(path, `https://${host}/`)
-  if (u.protocol !== 'https:' || u.hostname !== host) throw new Error('fuse: named domain only')
-  return u.href
-}
-
-const theoremHrefOf = (slug: string): string => new URL(slug, `${THEOREM_HOST}/`).href
 
 const GATE = ['a_claim_is_verified_or_unverified', 'publish_gate_is_conjunction'] as const
 

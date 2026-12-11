@@ -11,20 +11,9 @@ import {
 } from './hologram.js'
 import { OG_HEIGHT, OG_PATH, OG_TYPE, OG_WIDTH, qpuOgDocOf, qpuOgHrefOf, qpuOgOf } from './og.js'
 import { qpuHexbitMetricsOf } from './metrics.js'
-import { THEOREM_HOST, qpuStandingFilesOf } from './standing.js'
+import { namedHttpsOf, qpuStandingFilesOf, THEOREM_HOST, theoremHrefOf } from './standing.js'
 import { SEO_OG_REQUIRED, qpuSeoOf } from './seo.js'
 import { qpuLeanFrontmatterOf } from './pages.js'
-
-const namedHttpsOf = (host: string, path: string): string => {
-  if (!host.includes('.') || host.includes('*') || path.includes('*') || !path.startsWith('/')) {
-    throw new Error('fuse: named door only')
-  }
-  const u = new URL(path, `https://${host}/`)
-  if (u.protocol !== 'https:' || u.hostname !== host) throw new Error('fuse: named domain only')
-  return u.href
-}
-
-const theoremHrefOf = (slug: string): string => new URL(slug, `${THEOREM_HOST}/`).href
 
 /** Lean leads behind every combinatorial book. Same keys for all seats. Occupancy, not verse. */
 export const LEAN_LIBRARY_LEADS = [

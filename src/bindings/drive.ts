@@ -18,10 +18,10 @@ export const present = (env: QpuEnv | undefined, key: string): boolean => {
   return v !== undefined && v !== null && v !== ''
 }
 
-const rec = (v: unknown): Record<string, unknown> | undefined =>
+export const rec = (v: unknown): Record<string, unknown> | undefined =>
   v !== null && typeof v === 'object' ? (v as Record<string, unknown>) : undefined
 
-const method = (v: unknown, name: string): ((...a: unknown[]) => unknown) | undefined => {
+export const method = (v: unknown, name: string): ((...a: unknown[]) => unknown) | undefined => {
   const r = rec(v)
   const f = r?.[name]
   if (typeof f !== 'function') return undefined
