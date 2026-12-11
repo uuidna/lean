@@ -2,6 +2,19 @@
 // Keys are uuidna's. This package does not mint them.
 
 export const THEOREM_HOST = 'https://uuidna.com/theorem'
+
+/** A theorem's page under THEOREM_HOST. */
+export const theoremHrefOf = (slug: string): string => new URL(slug, `${THEOREM_HOST}/`).href
+
+/** An https URL on exactly the named host; anything else is refused. */
+export const namedHttpsOf = (host: string, path: string): string => {
+  if (!host.includes('.') || host.includes('*') || path.includes('*') || !path.startsWith('/')) {
+    throw new Error('fuse: named door only')
+  }
+  const u = new URL(path, `https://${host}/`)
+  if (u.protocol !== 'https:' || u.hostname !== host) throw new Error('fuse: named domain only')
+  return u.href
+}
 export const UUIDNA_DOI = '10.5281/zenodo.22256708'
 export const UUIDNA_DOI_URL = 'https://doi.org/10.5281/zenodo.22256708'
 export const UUIDNA_TITLE = 'uuidna — content-addressed identity, honest by construction'

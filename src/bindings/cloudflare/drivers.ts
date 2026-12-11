@@ -3,25 +3,10 @@ import { QPU_HOST } from '../../hologram.js'
 import type { DriverReading, DriverResult } from '../types.js'
 import type { QpuEnv } from '../env.js'
 import { CLOUDFLARE_BINDINGS, cloudflareBindingOf } from './kinds.js'
-import { qpuKeyOf } from '../drive.js'
+import { method, present, qpuKeyOf, rec } from '../drive.js'
 
 export { qpuKeyOf }
 
-const present = (env: QpuEnv | undefined, key: string): boolean => {
-  if (!env) return false
-  const v = env[key]
-  return v !== undefined && v !== null && v !== ''
-}
-
-const rec = (v: unknown): Record<string, unknown> | undefined =>
-  v !== null && typeof v === 'object' ? (v as Record<string, unknown>) : undefined
-
-const method = (v: unknown, name: string): ((...a: unknown[]) => unknown) | undefined => {
-  const r = rec(v)
-  const f = r?.[name]
-  if (typeof f !== 'function') return undefined
-  return (f as (...a: unknown[]) => unknown).bind(v)
-}
 
 const fail = (kind: string, op: string, bound: boolean, error: string, key?: string): DriverResult => ({
   provider: 'cloudflare',

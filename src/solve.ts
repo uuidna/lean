@@ -7,19 +7,8 @@ import {
   donateUrl, qpuLicenceHostOf, qpuSeatOf, qpuTwoNOf,
 } from './hologram.js'
 import { SERVERLESS_OPS } from './scale.js'
-import { STANDING, THEOREM_HOST } from './standing.js'
+import { namedHttpsOf, STANDING, theoremHrefOf } from './standing.js'
 import { qpuLeanFuseHolds, qpuLeanFuseOf } from './fuse.js'
-
-const namedHttpsOf = (host: string, path: string): string => {
-  if (!host.includes('.') || host.includes('*') || path.includes('*') || !path.startsWith('/')) {
-    throw new Error('fuse: named door only')
-  }
-  const u = new URL(path, `https://${host}/`)
-  if (u.protocol !== 'https:' || u.hostname !== host) throw new Error('fuse: named domain only')
-  return u.href
-}
-
-const theoremHrefOf = (slug: string): string => new URL(slug, `${THEOREM_HOST}/`).href
 
 export const LEAN_REWARDS = ['prize', 'bounty', 'funding'] as const
 export type LeanReward = (typeof LEAN_REWARDS)[number]
