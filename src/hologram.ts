@@ -1,5 +1,5 @@
 // hologram — THE OCTET READ AS QPU: named planes, one sequence, fourteen faces.
-// The whole quantum computer is the QPU itself.
+// The QPU here is the design, computed classically: not a quantum computer (ISO/IEC 4879:2024, 3.4.10).
 // Desk wiring. Numbers and addresses. The hardware QPU lane stays empty; this module does not dispatch a device.
 import { QPU_VERSION } from './version.js'
 import { QPU_LICENCE, qpuLicenceHostOf, qpuTwoNOf, qpuBitDigitsOf, qpuIntegerOfBits, qpuHexbitDigitsOf, qpuIntegerOfHexbits } from './licence.js'

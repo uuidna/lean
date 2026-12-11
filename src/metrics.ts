@@ -42,7 +42,7 @@ const median = (xs: number[]): number => {
   return a[a.length >> 1]!
 }
 
-/** Handle and hexbit widths of one address — the quantum computer, not a billed invoice. */
+/** Handle and hexbit widths of one address — the design's register widths, computed classically; not a billed invoice. */
 export const qpuHexbitMetricsOf = () => {
   const addressBytes = ADDRESS_BITS / 8
   const addressTokens = addressBytes / HEXBIT_BITS

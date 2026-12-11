@@ -43,7 +43,7 @@ test('package door Holds', () => {
   }
 })
 
-test('hexbit and handle widths are the quantum computer', () => {
+test('hexbit and handle widths are the design register, computed classically', () => {
   assert.equal(lib.HEXBIT_BITS, 4)
   assert.equal(lib.HEXBIT_STATES, 16)
   assert.equal(lib.HANDLE_HEXBITS, 8)
