@@ -1,7 +1,7 @@
 // packages — Lean stamp. Zero runtime deps: nothing in src imports a sibling package, so none is declared. Auditor lives on this occupancy.
 import { qpuPackagesHolds as packagesHolds, qpuPackagesOf as packagesOf, qpuPkgStampOf } from './packages-inner.js'
 
-export { QPU_DEV_PACKAGES, qpuPkgOf, type QpuPkg } from './packages-inner.js'
+export { QPU_DEV_PACKAGES, qpuPkgOf, qpuPkgStampOf, type QpuPkg } from './packages-inner.js'
 
 export const QPU_RUNTIME_PACKAGES = [] as const
 

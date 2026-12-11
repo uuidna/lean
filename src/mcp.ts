@@ -5,6 +5,8 @@ import { QPU_TOOLS, qpuMcpCall, qpuMcpToolNames } from './mcp-catalog.js'
 import { handleQpuMcpRpc, type McpRpc } from './mcp-rpc.js'
 import { QPU_MCP_NAME } from './version.js'
 
+const cursor = typeof process !== 'undefined' && Array.isArray(process.argv) && process.argv.includes('--cursor')
+
 const send = (msg: unknown) => {
   process.stdout.write(qpuMcpFrameOf(msg))
 }
@@ -30,7 +32,7 @@ const stdio = (): void => {
     const taken = qpuMcpTakeOf(buf)
     buf = taken.rest
     for (const msg of taken.msgs) {
-      void handleQpuMcpRpc(msg).then((out) => { if (out) send(out) }).catch((e) => {
+      void handleQpuMcpRpc(msg, undefined, cursor ? { cursor: true } : undefined).then((out) => { if (out) send(out) }).catch((e) => {
         if (msg.id !== undefined)
           send({ jsonrpc: '2.0', id: msg.id, error: { code: -32603, message: String(e) } })
       })

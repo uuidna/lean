@@ -40,7 +40,7 @@ export {
   type CompareRow, type BenchRow, type SpeedRow,
 } from './metrics.js'
 export { qpuProofsOf, type QpuReceipt } from './proofs.js'
-export { QPU_DEV_PACKAGES, QPU_PKG_STAMP, qpuPackagesOf, qpuPackagesHolds, qpuPkgOf, type QpuPkg } from './packages.js'
+export { QPU_DEV_PACKAGES, QPU_PKG_STAMP, qpuPackagesOf, qpuPackagesHolds, qpuPkgOf, qpuPkgStampOf, type QpuPkg } from './packages.js'
 export { QPU_VERSION, QPU_MCP_PROTOCOL, QPU_MCP_NAME } from './version.js'
 export { qpuLiveOf, qpuLiveHolds, qpuLiveKOf, qpuLiveMessageOf, QPU_LIVE_MS } from './live.js'
 export { QPU_WORKER, QPU_ENTRY, qpuBlueprintOf } from './blueprint.js'
@@ -78,9 +78,17 @@ export { qpuLeanTrainOf, qpuLeanTrainHolds } from './train.js'
 export { qpuLeanSolveOf, qpuLeanSolveHolds, qpuLeanSolveProse, LEAN_REWARDS, type LeanReward } from './solve.js'
 export { qpuLeanClaimOf, qpuLeanClaimHolds, qpuLeanClaimableOf, qpuLeanPriorArtOf } from './claim.js'
 export { QPU_EVENT_KINDS, QPU_EVENT_LISTEN, qpuEventOf, qpuEventsHolds, qpuEventsOf } from './events.js'
-export { QPU_BOOT_ARCHES, qpuBootHarvestOf, qpuBootOf } from './boot.js'
+export { QPU_BOOT_ARCHES, qpuBootHarvestOf, qpuBootHolds, qpuBootOf } from './boot.js'
 export { QPU_TOOLS, qpuMcpCall, qpuMcpToolNames } from './mcp-catalog.js'
-export { handleQpuMcpRpc } from './mcp-rpc.js'
+export {
+  handleQpuMcpRpc, qpuMcpCursorCallOf, qpuMcpCursorToolOf, qpuMcpDiscoveryOf, qpuMcpRpcOf,
+  type JsonId, type McpRpc, type QpuMcpHost, type QpuMcpTool,
+} from './mcp-rpc.js'
+export { qpuMcpCliRunOf, qpuMcpFrameOf, qpuMcpTakeOf } from './mcp-frame.js'
+export { QPU_CONFIG_PINS, QPU_NODE } from './config.js'
+export { QPU_FUSE_DOMAINS } from './bindings/recognize.js'
+export { QPU_CLOCK_SEQ_BITS } from './messenger.js'
+export { QPU_LICENCE_APEX, qpuLicenceApplyOf, qpuLicenceCertificateOf, qpuLicenceHolds, qpuLicenceOf, type QpuLicenceCertificate } from './licence.js'
 export { qpuFirmwareOf, qpuFirmwareHolds, qpuLeanPluginOf, qpuLeanPluginHolds } from './firmware.js'
 export {
   qpuRobotsTxtOf, qpuRoutesOf, qpuSeoAuditOf, qpuSeoOf, qpuSitemapOf, qpuSitemapXmlOf, qpuSeoGaps,

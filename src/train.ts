@@ -5,17 +5,8 @@ import './licence.js'
 import {
   COINS, QPU_HOST, RAYS, VE_FACES, qpuExperienceHolds, qpuLicenceHostOf, qpuRosetteOf, qpuSeatOf,
 } from './hologram.js'
-import { STANDING, qpuStandingFilesOf } from './standing.js'
+import { STANDING, namedHttpsOf, qpuStandingFilesOf } from './standing.js'
 import { qpuLeanFuseHolds, qpuLeanFuseOf, type LeanFuseApi } from './fuse.js'
-
-const namedHttpsOf = (host: string, path: string): string => {
-  if (!host.includes('.') || host.includes('*') || path.includes('*') || !path.startsWith('/')) {
-    throw new Error('fuse: named door only')
-  }
-  const u = new URL(path, `https://${host}/`)
-  if (u.protocol !== 'https:' || u.hostname !== host) throw new Error('fuse: named domain only')
-  return u.href
-}
 
 const TOKEN = /[a-z0-9_]+/g
 
