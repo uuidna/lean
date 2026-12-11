@@ -7,10 +7,10 @@ import { qpuPwaHolds, qpuPwaOf } from './pwa.js'
 export const QPU_DEV_PACKAGES = ['@types/node', 'typescript', 'vitepress', 'wrangler'] as const
 
 export const QPU_CONFIG_PINS = {
-  '@types/node': '26.5.1',
+  '@types/node': '26.6.5',
   typescript: '7.0.2',
-  vitepress: '2.0.0-alpha.20',
-  wrangler: '4.131.0',
+  vitepress: '2.0.0-alpha.21',
+  wrangler: '4.152.0',
 } as const
 
 /** Payload CMS family. Same exact pin. Worker replicas do not install these. */
