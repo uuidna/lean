@@ -244,6 +244,9 @@ export function throughVoid(d: number): number {
 /** Replica identity of this worker. Occupancy exports its own QPU_HOST. */
 export const QPU_HOST = 'lean.uuidna.com'
 
+/** The inner QPU's named door: the live working QPU, which this host and every occupancy read through. */
+export const QPU_INNER_HOST = 'qpu.uuidna.com'
+
 /** Captain-coins deposit — same wallet as uuidna. */
 export const DONATE_URL = 'https://revolut.me/ceccec'
 

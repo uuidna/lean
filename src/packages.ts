@@ -7,6 +7,8 @@ export const QPU_RUNTIME_PACKAGES = [] as const
 
 export const QPU_PKG_STAMP = qpuPkgStampOf('@uuidna/lean', '0.3.1')
 
-export const qpuPackagesOf = (pkg = QPU_PKG_STAMP) => packagesOf(pkg, QPU_RUNTIME_PACKAGES)
+/** A package's stamp against the runtime packages it may import. Another occupancy (unreal) passes its own list. */
+export const qpuPackagesOf = (pkg = QPU_PKG_STAMP, runtime: readonly string[] = QPU_RUNTIME_PACKAGES) => packagesOf(pkg, runtime)
 
-export const qpuPackagesHolds = (pkg = QPU_PKG_STAMP): boolean => packagesHolds(pkg, QPU_RUNTIME_PACKAGES)
+export const qpuPackagesHolds = (pkg = QPU_PKG_STAMP, runtime: readonly string[] = QPU_RUNTIME_PACKAGES): boolean =>
+  packagesHolds(pkg, runtime)
