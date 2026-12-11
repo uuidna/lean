@@ -85,7 +85,7 @@ export {
   handleQpuMcpRpc, qpuMcpCursorCallOf, qpuMcpCursorToolOf, qpuMcpDiscoveryOf, qpuMcpRpcOf,
   type JsonId, type McpRpc, type QpuMcpHost, type QpuMcpTool,
 } from './mcp-rpc.js'
-export { qpuMcpCliRunOf, qpuMcpFrameOf, qpuMcpTakeOf } from './mcp-frame.js'
+export { qpuMcpCliRunOf, qpuMcpFrameOf, qpuMcpIsMainOf, qpuMcpStdioRunOf, qpuMcpTakeOf } from './mcp-frame.js'
 export * from './config.js'
 export { qpuQuantumFacesHold, qpuQuantumHolds, qpuQuantumKeysOf, qpuQuantumOf, qpuQuantumSquareHold } from './quantum.js'
 export { QPU_FUSE_DOMAINS } from './bindings/recognize.js'

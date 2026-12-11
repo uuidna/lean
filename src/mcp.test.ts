@@ -1,5 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 import { handleQpuMcpRpc } from './mcp-rpc.js'
 import { QPU_TOOLS, qpuMcpCall, qpuMcpToolNames } from './mcp-catalog.js'
 import { mockCloudflareEnv } from './bindings/cloudflare/mock.js'
@@ -97,4 +99,14 @@ test('Cursor involution is one qpu door over the catalog', async () => {
     params: { name: 'qpu', arguments: { name: 'qpu' } },
   }) as { error: { code: number } }
   assert.equal(loop.error.code, -32602)
+})
+
+test('the stdio entry loads on its own: its import order differs from the tests\' (catalog vs handler)', () => {
+  const entry = fileURLToPath(new URL('./mcp.js', import.meta.url))
+  const listed = spawnSync(process.execPath, [entry, '--list'], { encoding: 'utf8' })
+  assert.equal(listed.status, 0, listed.stderr)
+  assert.ok(listed.stdout.split('\n').includes('qpu_seat'))
+  const seat = spawnSync(process.execPath, [entry, 'qpu_seat'], { encoding: 'utf8' })
+  assert.equal(seat.status, 0, seat.stderr)
+  assert.match(seat.stdout, /"seat": "empty"/)
 })

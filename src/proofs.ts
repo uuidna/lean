@@ -77,7 +77,8 @@ export const qpuProofsOf = (receipt?: QpuReceipt) => {
     foldCoins: h.fold + COINS,
     base: BASE,
   }
-  const conceptOk =
+  /** What any licensed host completes. Compliance and green also need the claim, which only lean's own host makes. */
+  const occupancyOk =
     concept.seat === 'empty' &&
     concept.fused === true &&
     concept.chip === 'empty' &&
@@ -89,9 +90,8 @@ export const qpuProofsOf = (receipt?: QpuReceipt) => {
     concept.gravity === true &&
     concept.bold === true &&
     concept.lean === true &&
-    concept.compliance === true &&
-    concept.zenodo === true &&
-    concept.green === true
+    concept.zenodo === true
+  const conceptOk = occupancyOk && concept.compliance === true && concept.green === true
   const workOk = holds && work.debitCredit === BASE && work.foldCoins === BASE && testsOk
-  return { concept, work, complete: conceptOk && workOk, green: conceptOk && workOk }
+  return { concept, work, complete: conceptOk && workOk, green: conceptOk && workOk, occupancy: occupancyOk && workOk }
 }

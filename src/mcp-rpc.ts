@@ -59,30 +59,34 @@ export const qpuMcpCursorCallOf = (
   return { name: inner, arguments: innerArgs }
 }
 
-/** The handler and discovery document for one host. */
-export const qpuMcpRpcOf = (host: QpuMcpHost) => {
+/** The handler and discovery document for one host. `hostOf` is read per call: the catalog may still be loading when this runs (scale imports the handler). */
+export const qpuMcpRpcOf = (hostOf: () => QpuMcpHost) => {
   // The cursor wording names the host's own first tools rather than a hand-kept list.
-  const cursorInstructions = () => [
+  const cursorInstructions = (host: QpuMcpHost) => [
     'Call qpu with {name} for constructors. Inner and outer are one involution.',
     `Names: ${host.toolNames().slice(0, 5).join(', ')}, …`,
     'Do not read source. Seat stays empty.',
   ].join(' ')
-  const listed = () => host.tools.map(({ name, description, inputSchema }) => ({ name, description, inputSchema }))
+  const listed = (host: QpuMcpHost) => host.tools.map(({ name, description, inputSchema }) => ({ name, description, inputSchema }))
 
-  const discoveryOf = (origin: string) => ({
-    server: host.name,
-    transport: host.transport,
-    protocolVersion: QPU_MCP_PROTOCOL,
-    endpoint: `${origin}/mcp`,
-    tools: host.toolNames(),
-    note: host.note,
-    websocket: `${origin}/ws`,
-    sse: `${origin}/sse`,
-    scale: `${origin}/scale`,
-    fractal: `${origin}/fractal`,
-  })
+  const discoveryOf = (origin: string) => {
+    const host = hostOf()
+    return {
+      server: host.name,
+      transport: host.transport,
+      protocolVersion: QPU_MCP_PROTOCOL,
+      endpoint: `${origin}/mcp`,
+      tools: host.toolNames(),
+      note: host.note,
+      websocket: `${origin}/ws`,
+      sse: `${origin}/sse`,
+      scale: `${origin}/scale`,
+      fractal: `${origin}/fractal`,
+    }
+  }
 
   async function handle(msg: McpRpc, env?: QpuEnv, opts?: { cursor?: boolean }): Promise<object | null> {
+    const host = hostOf()
     const id = msg.id
     const method = msg.method
     const params = msg.params ?? {}
@@ -102,11 +106,11 @@ export const qpuMcpRpcOf = (host: QpuMcpHost) => {
         protocolVersion: params.protocolVersion || QPU_MCP_PROTOCOL,
         capabilities: { tools: {}, resources: {}, prompts: {} },
         serverInfo: { name: host.name, version: host.version },
-        instructions: opts?.cursor ? cursorInstructions() : host.instructions,
+        instructions: opts?.cursor ? cursorInstructions(host) : host.instructions,
       })
     }
     if (method === 'ping') return result({})
-    if (method === 'tools/list') return result({ tools: opts?.cursor ? [qpuMcpCursorToolOf()] : listed() })
+    if (method === 'tools/list') return result({ tools: opts?.cursor ? [qpuMcpCursorToolOf()] : listed(host) })
     if (method === 'resources/list') return result({ resources: [] })
     if (method === 'prompts/list') return result({ prompts: [] })
     if (method === 'resources/templates/list') return result({ resourceTemplates: [] })
@@ -126,7 +130,7 @@ export const qpuMcpRpcOf = (host: QpuMcpHost) => {
   return { handle, discoveryOf }
 }
 
-const lean = qpuMcpRpcOf({
+const lean = qpuMcpRpcOf(() => ({
   name: QPU_MCP_NAME,
   version: QPU_VERSION,
   tools: QPU_TOOLS,
@@ -139,7 +143,7 @@ const lean = qpuMcpRpcOf({
   ].join(' '),
   transport: 'streamable-http (JSON-RPC 2.0)',
   note: 'POST initialize · tools/list · tools/call · ping. Same catalog as the stdio bin lean. Scale: /ws /sse /scale /fractal.',
-})
+}))
 
 export const handleQpuMcpRpc = lean.handle
 export const qpuMcpDiscoveryOf = lean.discoveryOf
