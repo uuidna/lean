@@ -85,3 +85,39 @@ export const qpuMcpCliRunOf = async (
   return true
 }
 
+
+/** True when this process was started as the entry at `entryUrl`, or through a bin named in `names`. */
+export const qpuMcpIsMainOf = (entryUrl: string, names: readonly string[]): boolean => {
+  if (typeof process === 'undefined' || !Array.isArray(process.argv) || process.argv[1] === undefined) return false
+  const argv1 = String(process.argv[1])
+  try {
+    if (entryUrl === new URL(`file://${argv1}`).href) return true
+  } catch { /* windows paths */ }
+  const tail = argv1.split(/[\\/]/).pop() ?? ''
+  return names.includes(tail)
+}
+
+/** One stdio MCP server: a CLI call when argv names a tool, else Content-Length frames on stdin through `handle`. --cursor is one involution door. */
+export const qpuMcpStdioRunOf = async (opts: {
+  handle: (msg: McpRpc, env?: undefined, o?: { cursor?: boolean }) => Promise<object | null>
+  call: (name: string, args: Record<string, unknown>) => unknown | Promise<unknown>
+  names: () => string[]
+  usage: string
+}): Promise<void> => {
+  const argv = process.argv.slice(2)
+  if (await qpuMcpCliRunOf(argv, opts.call, opts.names, opts.usage)) return
+  const cursor = argv.includes('--cursor') ? { cursor: true } : undefined
+  const send = (msg: unknown) => { process.stdout.write(qpuMcpFrameOf(msg)) }
+  let buf = ''
+  process.stdin.setEncoding('utf8')
+  process.stdin.on('data', (chunk) => {
+    buf += chunk
+    const taken = qpuMcpTakeOf(buf)
+    buf = taken.rest
+    for (const msg of taken.msgs) {
+      void opts.handle(msg, undefined, cursor).then((out) => { if (out) send(out) }).catch((e) => {
+        if (msg.id !== undefined) send({ jsonrpc: '2.0', id: msg.id, error: { code: -32603, message: String(e) } })
+      })
+    }
+  })
+}

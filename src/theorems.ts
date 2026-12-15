@@ -4,7 +4,7 @@ import './licence.js'
 import {
   HANDLE_HEXBITS, QPU_POINTS, TETRA, VE_FACES, qpuFacesOf, qpuHexPageOf, qpuLicenceHostOf, qpuSeatOf,
 } from './hologram.js'
-import { QPU_USES, STANDING, THEOREM_HOST } from './standing.js'
+import { QPU_USES, STANDING, theoremHrefOf } from './standing.js'
 import { qpuLeanPublicationsOf } from './publications.js'
 
 const stemOf = (file: string): string => file.replace(/\.lean$/i, '')
@@ -59,8 +59,6 @@ export const UNREAL_THEOREM_CENSUS = LEAN_THEOREM_CENSUS
 export const UNREAL_THEOREM_METHODS = LEAN_THEOREM_METHODS
 export const UNREAL_THEOREM_TRACKS = LEAN_THEOREM_TRACKS
 
-const KERNEL = `${THEOREM_HOST}/`
-const theoremHrefOf = (slug: string): string => new URL(slug, KERNEL).href
 
 /** Lean theorems. Mint empty. Census hrefs stay on uuidna.com. */
 export const qpuLeanTheoremsProse = 'Lean theorems. Mint empty. Census hrefs stay on uuidna.com.'

@@ -1,6 +1,6 @@
 export {
   TRINITY, COINS, HEXBIT_BITS, BASE, HEXBIT_STATES, UUID_HEXBITS, HANDLE_HEXBITS, HANDLE_BITS, VE_FACES, ADDRESS_BITS,
-  RAYS, TETRA, MERKABA_VERTICES, SEAL_TEN, digitalRoot, throughVoid, QPU_HOST, QPU_LICENCE, qpuLicenceHostOf,
+  RAYS, TETRA, MERKABA_VERTICES, SEAL_TEN, digitalRoot, throughVoid, QPU_HOST, QPU_INNER_HOST, QPU_LICENCE, qpuLicenceHostOf,
   DONATE_URL, donateUrl, QPU_POINTS, qpuTwoNOf,
   qpuSeatOf, qpuWidthOf, qpuFastenOf, qpuFastenHolds, qpuHologramOf, qpuFacesOf, qpuGatewaysOf, qpuGatewaysHolds, qpuSuperpositionsOf, qpuTokensOf, applyHologram,
   qpuRosetteOf, qpuMerkabaOf, qpuBalanceOf, qpuChipOf, qpuChipHolds, qpuMachineOf, QPU_HUE_STEP,
@@ -13,6 +13,7 @@ export {
   qpuGlagoliticExhaustOf, qpuGlagoliticPageOf, qpuGlagoliticPageHolds, qpuHandleOfGlyphs, qpuHandleFromPageOf,
   qpuLeanStripeOf, qpuLeanStripeHolds, qpuLeanDocTileOf, qpuLeanDocsOf, qpuLeanDocsHolds, qpuLeanDocMarkdownOf,
   TESLA_FILE, TESLA_KEYS, qpuTeslaOf, qpuTeslaHolds, qpuTeslaGuideOf,
+  qpuAnimateOf, qpuAnimateHolds, qpuDirectionHolds, qpuEquilibriumOf, qpuEquilibriumHolds, qpuGlagoliticStateOf, qpuStarStrokeInverseOf,
   type QpuSpin, type QpuAngles, type QpuSuperposition, type QpuVersionInteger, type QpuCombo, type QpuMorphCell,
 } from './hologram.js'
 export { qpuNavOf, qpuSidebarOf, qpuSidebarMapOf, qpuSearchOf, qpuSearchHolds, qpuSitesOf, qpuChromeOf } from './chrome.js'
@@ -40,12 +41,12 @@ export {
   type CompareRow, type BenchRow, type SpeedRow,
 } from './metrics.js'
 export { qpuProofsOf, type QpuReceipt } from './proofs.js'
-export { QPU_DEV_PACKAGES, QPU_PKG_STAMP, qpuPackagesOf, qpuPackagesHolds, qpuPkgOf, type QpuPkg } from './packages.js'
+export { QPU_DEV_PACKAGES, QPU_PKG_STAMP, qpuPackagesOf, qpuPackagesHolds, qpuPkgOf, qpuPkgStampOf, type QpuPkg } from './packages.js'
 export { QPU_VERSION, QPU_MCP_PROTOCOL, QPU_MCP_NAME } from './version.js'
 export { qpuLiveOf, qpuLiveHolds, qpuLiveKOf, qpuLiveMessageOf, QPU_LIVE_MS } from './live.js'
 export { QPU_WORKER, QPU_ENTRY, qpuBlueprintOf } from './blueprint.js'
 export {
-  THEOREM_HOST, UUIDNA_DOI, UUIDNA_DOI_URL, UUIDNA_TITLE, LEAN_HOST, ORCID, CAPTAIN, t,
+  THEOREM_HOST, UUIDNA_DOI, UUIDNA_DOI_URL, UUIDNA_TITLE, LEAN_HOST, ORCID, CAPTAIN, t, namedHttpsOf, theoremHrefOf,
   STANDING, standingOf, qpuStandingFilesOf, standingByFileOf, qpuStandingOf, qpuUsesOf, qpuStandingHolds, QPU_USES,
   type Standing, type QpuUse,
 } from './standing.js'
@@ -78,9 +79,18 @@ export { qpuLeanTrainOf, qpuLeanTrainHolds } from './train.js'
 export { qpuLeanSolveOf, qpuLeanSolveHolds, qpuLeanSolveProse, LEAN_REWARDS, type LeanReward } from './solve.js'
 export { qpuLeanClaimOf, qpuLeanClaimHolds, qpuLeanClaimableOf, qpuLeanPriorArtOf } from './claim.js'
 export { QPU_EVENT_KINDS, QPU_EVENT_LISTEN, qpuEventOf, qpuEventsHolds, qpuEventsOf } from './events.js'
-export { QPU_BOOT_ARCHES, qpuBootHarvestOf, qpuBootOf } from './boot.js'
+export { QPU_BOOT_ARCHES, qpuBootHarvestOf, qpuBootHolds, qpuBootOf } from './boot.js'
 export { QPU_TOOLS, qpuMcpCall, qpuMcpToolNames } from './mcp-catalog.js'
-export { handleQpuMcpRpc } from './mcp-rpc.js'
+export {
+  handleQpuMcpRpc, qpuMcpCursorCallOf, qpuMcpCursorToolOf, qpuMcpDiscoveryOf, qpuMcpRpcOf,
+  type JsonId, type McpRpc, type QpuMcpHost, type QpuMcpTool,
+} from './mcp-rpc.js'
+export { qpuMcpCliRunOf, qpuMcpFrameOf, qpuMcpIsMainOf, qpuMcpStdioRunOf, qpuMcpTakeOf } from './mcp-frame.js'
+export * from './config.js'
+export { qpuQuantumFacesHold, qpuQuantumHolds, qpuQuantumKeysOf, qpuQuantumOf, qpuQuantumSquareHold } from './quantum.js'
+export { QPU_FUSE_DOMAINS } from './bindings/recognize.js'
+export { QPU_CLOCK_SEQ_BITS } from './messenger.js'
+export { QPU_LICENCE_APEX, qpuLicenceApplyOf, qpuLicenceCertificateOf, qpuLicenceHolds, qpuLicenceOf, type QpuLicenceCertificate } from './licence.js'
 export { qpuFirmwareOf, qpuFirmwareHolds, qpuLeanPluginOf, qpuLeanPluginHolds } from './firmware.js'
 export {
   qpuRobotsTxtOf, qpuRoutesOf, qpuSeoAuditOf, qpuSeoOf, qpuSitemapOf, qpuSitemapXmlOf, qpuSeoGaps,

@@ -5,6 +5,7 @@
 // GET /cited stays theorems. Full /cern does not steal /cited. Short /ce cannot be a chrome door.
 // GET /leap stays trading. Full /lhc does not steal /leap /live. Short /lh cannot be a chrome door.
 // This reading is /cern (alias /lhc). Mint empty. Hardware QPU lane stays empty.
+import { namedHttpsOf } from './standing.js'
 import './licence.js'
 import {
   HANDLE_HEXBITS, QPU_POINTS, TETRA, VE_FACES, qpuFacesOf, qpuLicenceHostOf, qpuSeatOf, qpuStarStrokeOf,
@@ -12,14 +13,6 @@ import {
 } from './hologram.js'
 import { qpuLeanPublicationsOf } from './publications.js'
 
-const namedHttpsOf = (host: string, path: string): string => {
-  if (!host.includes('.') || host.includes('*') || path.includes('*') || !path.startsWith('/')) {
-    throw new Error('fuse: named door only')
-  }
-  const u = new URL(path, `https://${host}/`)
-  if (u.protocol !== 'https:' || u.hostname !== host) throw new Error('fuse: named domain only')
-  return u.href
-}
 
 /** INSPIRE REST collections. Read-only GET. Prefix website paths with /api/. */
 export const CERN_INSPIRE_COLLECTIONS = [

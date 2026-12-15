@@ -7,10 +7,9 @@ import {
   QPU_EVENT_KINDS, QPU_EVENT_LISTEN, qpuEventOf, qpuEventsHolds, qpuEventsOf, type QpuEventKind,
 } from './events.js'
 import { QPU_MESSENGER_UUID, qpuUuidClockSeqOf, qpuUuidOf } from './messenger.js'
-import { STANDING, THEOREM_HOST } from './standing.js'
+import { STANDING, theoremHrefOf } from './standing.js'
 
 const ORIGIN = `https://${QPU_HOST}`
-const theoremHrefOf = (slug: string): string => new URL(slug, `${THEOREM_HOST}/`).href
 
 const kindNameOf = (type: string): boolean =>
   (QPU_EVENT_KINDS as readonly string[]).includes(type)

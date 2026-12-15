@@ -3,11 +3,10 @@
 import './licence.js'
 import { HANDLE_BITS, HANDLE_HEXBITS, HEXBIT_STATES, QPU_DOORS, QPU_HOST, VE_FACES, qpuHexPageOf, qpuSeatOf, qpuTwoNOf } from './hologram.js'
 import {
-  CAPTAIN, ORCID, STANDING, THEOREM_HOST, UUIDNA_DOI, UUIDNA_DOI_URL, UUIDNA_TITLE, type Standing,
+  CAPTAIN, ORCID, STANDING, type Standing, THEOREM_HOST, theoremHrefOf, UUIDNA_DOI, UUIDNA_DOI_URL, UUIDNA_TITLE,
 } from './standing.js'
 import { QPU_PAYLOAD_API } from './firmware.js'
 
-const theoremHrefOf = (slug: string): string => new URL(slug, `${THEOREM_HOST}/`).href
 const glyphNameOf = (i: number): string => qpuHexPageOf(i % HEXBIT_STATES).glagolitic
 
 const PROVE2_HOST = 'prove2.me'

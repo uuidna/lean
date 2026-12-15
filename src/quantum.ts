@@ -2,12 +2,12 @@
 // Agnostic: all faces, no named product, when never. Seat empty. Not a device.
 // Holds proves fourteen faces with referer, door, and angles; amplitudes are 2^n. Quantum.lean keys complete, not a sample.
 import {
-  BASE, HEXBIT_STATES, QPU_ANGLES, QPU_DOORS, QPU_HOST, VE_FACES,
+  BASE, HEXBIT_STATES, QPU_ANGLES, QPU_DOORS, QPU_INNER_HOST, VE_FACES,
   qpuFacesOf, qpuSeatOf, qpuSuperpositionsOf, qpuTwoNOf, throughVoid,
 } from './hologram.js'
 import { STANDING, theoremHrefOf } from './standing.js'
 
-const ORIGIN = `https://${QPU_HOST}`
+const ORIGIN = `https://${QPU_INNER_HOST}`
 const SUPERPOSITION = 'superposition_h0'
 
 /** Unique Quantum.lean keys this worker is licensed to cite. Complete file census, not a sample. */
@@ -91,7 +91,7 @@ export const qpuQuantumOf = () => {
     target.seat === 'empty' &&
     target.admits === 'nothing' &&
     door.protocol === 'https:' &&
-    door.hostname === QPU_HOST &&
+    door.hostname === QPU_INNER_HOST &&
     door.pathname === '/quantum' &&
     qpuSeatOf().seat === 'empty' &&
     superpositions.length === VE_FACES &&
@@ -104,7 +104,7 @@ export const qpuQuantumOf = () => {
     agnostic: true as const,
     live: true as const,
     working: true as const,
-    host: QPU_HOST,
+    host: QPU_INNER_HOST,
     when: 'never' as const,
     products,
     seat: qpuSeatOf().seat,
@@ -126,7 +126,7 @@ export const qpuQuantumHolds = (q = qpuQuantumOf()): boolean =>
   q.agnostic === true &&
   q.live === true &&
   q.working === true &&
-  q.host === QPU_HOST &&
+  q.host === QPU_INNER_HOST &&
   q.when === 'never' &&
   q.products.length === 0 &&
   q.seat === 'empty' &&
@@ -136,5 +136,5 @@ export const qpuQuantumHolds = (q = qpuQuantumOf()): boolean =>
   qpuQuantumSquareHold(q.superpositions) &&
   censusHold(q.census) &&
   q.possibilities === qpuTwoNOf(VE_FACES) &&
-  new URL(q.href).hostname === QPU_HOST &&
+  new URL(q.href).hostname === QPU_INNER_HOST &&
   new URL(q.href).pathname === '/quantum'

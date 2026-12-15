@@ -1,6 +1,7 @@
 // pwa — full-featured progressive web app of the QPU itself.
 // Proof of concept and proof of work. One hologram plugin. Not a replica package. Fractal distribution.
 // Named HTTPS only. Constructor doors occupy the cache. When never. Seat empty.
+import { namedHttpsOf } from './standing.js'
 import {
   QPU_HOST, VE_FACES, qpuFacesOf, qpuSeatOf,
 } from './hologram.js'
@@ -9,14 +10,6 @@ import { qpuOgHrefOf } from './og.js'
 import { qpuQuantumHolds, qpuQuantumOf } from './quantum.js'
 import { QPU_VERSION } from './version.js'
 
-const namedHttpsOf = (host: string, path: string): string => {
-  if (!host.includes('.') || host.includes('*') || path.includes('*') || !path.startsWith('/')) {
-    throw new Error('fuse: named door only')
-  }
-  const u = new URL(path, `https://${host}/`)
-  if (u.protocol !== 'https:' || u.hostname !== host) throw new Error('fuse: named domain only')
-  return u.href
-}
 
 /** Fourteen constructor doors occupy the install cache — VE faces, not a crawl. */
 export const QPU_PWA_DOORS = [
