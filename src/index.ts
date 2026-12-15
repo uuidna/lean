@@ -93,5 +93,12 @@ export { QPU_CLOCK_SEQ_BITS } from './messenger.js'
 export { QPU_LICENCE_APEX, qpuLicenceApplyOf, qpuLicenceCertificateOf, qpuLicenceHolds, qpuLicenceOf, type QpuLicenceCertificate } from './licence.js'
 export { qpuFirmwareOf, qpuFirmwareHolds, qpuLeanPluginOf, qpuLeanPluginHolds } from './firmware.js'
 export {
+  CNSA2_ALGORITHMS, CNSA2_PROHIBITED_ALGORITHMS, CNSA2_MIN_TLS_VERSION, CNSA2_HASH_FLOOR_BITS,
+  UUID_FREE_PAYLOAD_BITS, UUID_GROVER_BITS, SHA384_GROVER_BITS, SHA512_GROVER_BITS,
+  isCnsa2Allowed, inspectTlsRequest, probeWebCryptoPqc, qpuOtsAdvance, qpuUnitaryDirectionOf,
+  qpuPqcOf, qpuPqcHolds,
+  type Cnsa2Algorithm, type TlsInspection, type WebCryptoPqcProbe, type OtsState, type OtsAdvanceResult, type UnitaryDirectionReading,
+} from './pqc.js'
+export {
   qpuRobotsTxtOf, qpuRoutesOf, qpuSeoAuditOf, qpuSeoOf, qpuSitemapOf, qpuSitemapXmlOf, qpuSeoGaps,
 } from './seo.js'

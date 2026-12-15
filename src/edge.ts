@@ -26,6 +26,7 @@ import { qpuProvidersOf, qpuRecognizeOf, qpuSolidsOf } from './bindings/index.js
 import { handleQpuSse, handleQpuWebSocket, qpuPeersOf, qpuScaleOf } from './scale.js'
 import { qpuFractalOf } from './fractal.js'
 import { qpuOgOf, qpuOgSvgOf } from './og.js'
+import { inspectTlsRequest, qpuPqcOf } from './pqc.js'
 import type { QpuEnv } from './bindings/env.js'
 
 const cors = {
@@ -76,6 +77,17 @@ export async function handleQpuFetch(request: Request, env?: QpuEnv): Promise<Re
     return Response.redirect(dest.toString(), 301)
   }
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
+
+  const tls = inspectTlsRequest(request)
+  if (tls.weak) {
+    console.warn(JSON.stringify({ event: 'cnsa2.weak_tls_detected', tlsVersion: tls.tlsVersion, tlsCipher: tls.tlsCipher, path: url.pathname }))
+    if (env?.ENFORCE_TLS_13 === '1') {
+      return new Response(JSON.stringify({ error: 'TLS 1.3 required (CNSA 2.0)', tlsVersion: tls.tlsVersion, required: 'TLSv1.3' }), {
+        status: 426,
+        headers: { 'content-type': 'application/json; charset=utf-8', upgrade: 'TLS/1.3', ...cors },
+      })
+    }
+  }
 
   const html = wantsHtml(request)
   const upgrade = (request.headers.get('upgrade') || '').toLowerCase()
@@ -329,6 +341,10 @@ export async function handleQpuFetch(request: Request, env?: QpuEnv): Promise<Re
   if (url.pathname === '/metrics') {
     if (html) { const a = await assetsOf(env, request); if (a) return a }
     return json({ compare: qpuCompareOf(), holds: qpuCompareHolds() })
+  }
+  if (url.pathname === '/pqc') {
+    if (html) { const a = await assetsOf(env, request); if (a) return a }
+    return json(qpuPqcOf())
   }
   if (url.pathname === '/speed') {
     if (html) { const a = await assetsOf(env, request); if (a) return a }
