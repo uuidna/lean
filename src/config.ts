@@ -174,7 +174,8 @@ export const QPU_PAYLOAD_PACKAGES = [
 
 export const QPU_NODE = '>=22'
 export const QPU_WORKER_ENTRY = 'worker.js'
-export const QPU_COMPATIBILITY_DATE = '2026-08-01'
+export const QPU_COMPATIBILITY_DATE = '2026-12-01'
+export const QPU_COMPATIBILITY_FLAGS = ['webcrypto_modern_algorithms'] as const
 export const QPU_ASSETS = 'docs/.vitepress/dist'
 export const QPU_ASSETS_BINDING = 'ASSETS'
 /** Named door for this stamp. Occupancy 404s /config and satellites here. */
@@ -211,6 +212,7 @@ export const QPU_SHARED = {
   assets: QPU_ASSETS,
   binding: QPU_ASSETS_BINDING,
   compatibilityDate: QPU_COMPATIBILITY_DATE,
+  compatibilityFlags: QPU_COMPATIBILITY_FLAGS,
   editors: QPU_EDITORS,
 } as const
 
@@ -713,6 +715,7 @@ export const qpuConfigOf = () => {
     wrangler: {
       main: QPU_WORKER_ENTRY,
       compatibilityDate: QPU_COMPATIBILITY_DATE,
+      compatibilityFlags: QPU_COMPATIBILITY_FLAGS,
       assets: QPU_ASSETS,
       binding: QPU_ASSETS_BINDING,
       runWorkerFirst: true as const,

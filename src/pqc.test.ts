@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { QPU_COMPATIBILITY_DATE, QPU_COMPATIBILITY_FLAGS } from './config.js'
 import { VE_FACES, QPU_HOST } from './hologram.js'
 import { handleQpuFetch } from './edge.js'
 import {
@@ -26,7 +27,9 @@ const ROOT = join(import.meta.dirname, '..')
 
 test('wrangler.toml configures CNSA 2.0 Web Crypto compatibility', () => {
   const wrangler = readFileSync(join(ROOT, 'wrangler.toml'), 'utf8')
-  assert.match(wrangler, /^compatibility_date = "2026-12-01"$/m)
+  assert.equal(QPU_COMPATIBILITY_DATE, '2026-12-01')
+  assert.deepEqual([...QPU_COMPATIBILITY_FLAGS], ['webcrypto_modern_algorithms'])
+  assert.match(wrangler, new RegExp(`^compatibility_date = "${QPU_COMPATIBILITY_DATE}"$`, 'm'))
   assert.match(wrangler, /^compatibility_flags = \["webcrypto_modern_algorithms"\]$/m)
 })
 
