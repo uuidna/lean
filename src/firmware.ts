@@ -8,7 +8,7 @@ import {
 } from './config.js'
 export {
   qpuConfigOf, qpuConfigHolds, qpuPayloadOf, qpuPayloadHolds,
-  QPU_ASSETS, QPU_COMPATIBILITY_DATE, QPU_WORKER_ENTRY, QPU_PAYLOAD_PIN, QPU_PAYLOAD_PACKAGES, QPU_PAYLOAD_PLUGINS,
+  QPU_ASSETS, QPU_COMPATIBILITY_DATE, QPU_COMPATIBILITY_FLAGS, QPU_WORKER_ENTRY, QPU_PAYLOAD_PIN, QPU_PAYLOAD_PACKAGES, QPU_PAYLOAD_PLUGINS,
   QPU_SHARED, QPU_EDITORS, QPU_PAYLOAD_API,
   qpuHologramCiOf, qpuHologramConsoleOf, qpuHologramPluginOf, qpuHologramPluginHolds,
   qpuReplicaPluginOf,

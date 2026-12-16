@@ -131,7 +131,7 @@ async function driveBound(
         return ok(specKind, op, true, { key, value: rec(stub) ? true : stub })
       }
       const stub = call('load', {
-        compatibilityDate: '2026-08-01',
+        compatibilityDate: '2026-12-01',
         mainModule: 'worker.js',
         modules: { 'worker.js': '' },
         globalOutbound: null,
