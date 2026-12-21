@@ -41,7 +41,8 @@ jobs:
           echo "tag=$TAG package.json=$PKG"
           test "$TAG" = "$PKG" || { echo "::error::tag v$TAG != package.json $PKG"; exit 1; }
       - name: Publish (OIDC provenance) — prepublishOnly is npm run ci
-        run: npm publish --provenance --access public
+        if: ${{ (github.ref == 'refs/heads/main' && !startsWith(github.event_name, 'pull_request')) || startsWith(github.ref, 'refs/tags/') }}
+        run: node .github/main-ci-only.mjs && npm publish --provenance --access public
       - name: GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
         env:
@@ -67,11 +68,13 @@ jobs:
       - run: npm run build
       - run: npm run docs:build
       - name: Deploy to Cloudflare (only when the token exists)
+        if: ${{ (github.ref == 'refs/heads/main' && !startsWith(github.event_name, 'pull_request')) || startsWith(github.ref, 'refs/tags/') }}
         env:
           HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
+          node .github/main-ci-only.mjs
           if [ "$HAS_CF" = "true" ]; then
             npm exec -- wrangler deploy
           else

@@ -29,16 +29,19 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: npm run build
-      - run: npm run docs:build
-      - name: Deploy to Cloudflare (only when the token exists)
+      - name: is there a token to deploy with?
+        id: cf
         env:
           HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        run: echo "has=$HAS_CF" >> "$GITHUB_OUTPUT"
+      - name: build only (no token, so nothing is deployed)
+        if: steps.cf.outputs.has != 'true'
+        run: |
+          npm run build && npm run docs:build
+          echo "::notice::ci PASSED but the worker was not deployed — CLOUDFLARE_API_TOKEN is not set"
+      - name: ship — build and deploy to Cloudflare (the one deploy, `npm run ship`)
+        if: ${{ github.ref == 'refs/heads/main' && !startsWith(github.event_name, 'pull_request') && steps.cf.outputs.has == 'true' }}
+        env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          if [ "$HAS_CF" = "true" ]; then
-            npm exec -- wrangler deploy
-          else
-            echo "::notice::ci PASSED but the worker was not deployed — CLOUDFLARE_API_TOKEN is not set"
-          fi
+        run: npm run ship
