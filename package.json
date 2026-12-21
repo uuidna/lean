@@ -109,7 +109,7 @@
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "lean": "node dist/mcp.js",
-    "ship": "node .github/main-ci-only.mjs ship"
+    "ship": "node .github/main-ci-only.mjs ship 'npm run build && npm run docs:build && npx wrangler deploy'"
   },
   "devDependencies": {
     "@types/node": "26.6.5",

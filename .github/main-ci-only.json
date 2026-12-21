@@ -2,7 +2,6 @@
   "branch": "main",
   "scripts": {
     "ship": {
-      "command": "npm run build && npm run docs:build && npx wrangler deploy",
       "workflow": "deploy.yml",
       "onPush": true
     }
