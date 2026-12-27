@@ -110,3 +110,7 @@ de Moura, L., & Ullrich, S. (2021). The Lean 4 theorem prover and programming la
 ## Licence
 
 CC BY-NC-ND 4.0 · © Tsvetan Rouschev. Full text [LICENSE](LICENSE).
+
+## QPU capacity
+
+The QPU register's capacity, read live and multiplied out level by level (122 qubits in one UUID, 32 in a handle, 2^32 handles): see [QPU-CAPACITY.md](QPU-CAPACITY.md) and `node qpu-capacity.mjs`.
