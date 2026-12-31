@@ -4,6 +4,7 @@ name = "uuidna-lean"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 compatibility_flags = ["webcrypto_modern_algorithms"]
+upload_source_maps = true
 workers_dev = true
 
 [[routes]]
@@ -27,6 +28,24 @@ QPU_HOST = "lean.uuidna.com"
 
 [version_metadata]
 binding = "CF_VERSION_METADATA"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+invocation_logs = true
+persist = true
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.25
+persist = true
+
+[observability.issues]
+enabled = true
 
 # Drivers in src/bindings/cloudflare. Uncomment to bind. Never commit ids or secrets.
 # [[kv_namespaces]]            binding = "KV"
