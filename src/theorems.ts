@@ -154,7 +154,7 @@ export const qpuLeanTheoremsOf = () => {
     seat: qpuSeatOf().seat,
     mint,
     editor: qpuSeatOf(),
-    firmware: 'vitepress' as const,
+    firmware: 'payload-ui' as const,
     engine: 'Lean theorems',
     streaming: { href },
     faces,

@@ -105,16 +105,18 @@
     "test": "npm run build && node --test dist/*.test.js",
     "ci": "npm run docs:build && npm test",
     "readme": "npm run build && node dist/gen-readme.js",
-    "docs": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs",
+    "docs": "npm run docs:build",
+    "docs:build": "npm run build && node dist/gen-readme.js --site",
+    "docs:preview": "npx wrangler dev --local",
     "lean": "node dist/mcp.js",
     "ship": "node .github/main-ci-only.mjs ship 'npm run build && npm run docs:build && npx wrangler deploy'"
   },
   "devDependencies": {
     "@types/node": "26.6.5",
     "typescript": "7.0.2",
-    "vitepress": "2.0.0-alpha.21",
-    "wrangler": "4.152.0"
+    "wrangler": "4.177.0"
+  },
+  "overrides": {
+    "ws": "8.23.4"
   }
 }

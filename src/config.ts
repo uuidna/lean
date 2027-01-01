@@ -1,16 +1,15 @@
 // config — one toolchain stamp for every replica. Host, worker name, and site title stay local.
-// Worker pins, VitePress hologram, Payload CMS editor. Same table. When never.
+// Worker pins, Payload UI hologram, Payload CMS editor. Same table. When never.
 import { ADDRESS_BITS, BASE, COINS, HANDLE_BITS, HANDLE_HEXBITS, HEXBIT_BITS, HEXBIT_STATES, MERKABA_VERTICES, QPU_DOORS, QPU_HOST, QPU_INNER_HOST, QPU_POINTS, RAYS, TETRA, TRINITY, VE_FACES, qpuSeatOf, qpuStarStrokeInverseOf, qpuStarStrokeOf } from './hologram.js'
 import { qpuPwaHolds, qpuPwaOf } from './pwa.js'
 
 /** Worker toolchain only. A new name is a supply-chain change this constructor must surface. */
-export const QPU_DEV_PACKAGES = ['@types/node', 'typescript', 'vitepress', 'wrangler'] as const
+export const QPU_DEV_PACKAGES = ['@types/node', 'typescript', 'wrangler'] as const
 
 export const QPU_CONFIG_PINS = {
   '@types/node': '26.6.5',
   typescript: '7.0.2',
-  vitepress: '2.0.0-alpha.21',
-  wrangler: '4.152.0',
+  wrangler: '4.177.0',
 } as const
 
 /** Payload CMS family. Same exact pin. Worker replicas do not install these. */
@@ -114,7 +113,7 @@ export const QPU_PAYLOAD_NESTING = {
   hooks: ['populateBreadcrumbsBeforeChange', 'resaveChildren'] as const,
 } as const
 
-/** Teleport: every hologram dimension, recursive, at the VitePress loader. Fetches 0. Morph and lexical occupy the same find. */
+/** Teleport: every hologram dimension, recursive, at the Payload UI loader. Fetches 0. Morph and lexical occupy the same find. */
 export const QPU_PAYLOAD_TELEPORT = {
   kind: 'teleport' as const,
   to: 'loader' as const,
@@ -149,13 +148,15 @@ export const QPU_PAYLOAD_TELEPORT = {
 } as const
 
 /**
- * VitePress talks to Payload through CRUD, not GraphQL.
- * defineLoader occupies payload.find in-process (QPU, where Payload is installed).
+ * Payload UI talks to Payload through CRUD, not GraphQL.
+ * Local in-process calls occupy payload.find (QPU, where Payload is installed).
  * Named HTTPS hops GET /api/{collection}?depth= — REST CRUD, uploads included.
+ * Collection afterChange hooks POST /api/cache/refresh to advance the cache epoch.
  * GraphQL is a second schema, POST-only, no uploads; not a plugin on this stamp.
  */
 export const QPU_PAYLOAD_API = {
-  vitepress: 'loader' as const,
+  ui: 'payload-ui' as const,
+  hooks: 'afterChange' as const,
   local: 'crud' as const,
   http: 'rest' as const,
   graphql: false as const,
@@ -176,7 +177,7 @@ export const QPU_NODE = '>=22'
 export const QPU_WORKER_ENTRY = 'worker.js'
 export const QPU_COMPATIBILITY_DATE = '2026-12-01'
 export const QPU_COMPATIBILITY_FLAGS = ['webcrypto_modern_algorithms'] as const
-export const QPU_ASSETS = 'docs/.vitepress/dist'
+export const QPU_ASSETS = 'docs/dist'
 export const QPU_ASSETS_BINDING = 'ASSETS'
 /** Named door for this stamp. Occupancy 404s /config and satellites here. */
 export const QPU_CONFIG_HOST = QPU_INNER_HOST
@@ -193,14 +194,14 @@ export const QPU_TSCONFIG = {
 export const QPU_FRAMEWORKS = [
   { id: 'node', package: '@types/node', role: 'test' },
   { id: 'typescript', package: 'typescript', role: 'types' },
-  { id: 'vitepress', package: 'vitepress', role: 'hologram' },
+  { id: 'payload-ui', package: '@payloadcms/ui', role: 'hologram' },
   { id: 'wrangler', package: 'wrangler', role: 'worker' },
   { id: 'payload', package: 'payload', role: 'cms' },
 ] as const
 
-/** VitePress hologram and Payload CMS share this stamp. Both stay invisible. */
+/** Payload UI hologram and Payload CMS share this stamp. Both stay invisible. */
 export const QPU_EDITORS = [
-  { id: 'vitepress', package: 'vitepress', role: 'hologram', visible: false as const, pin: QPU_CONFIG_PINS.vitepress },
+  { id: 'payload-ui', package: '@payloadcms/ui', role: 'hologram', visible: false as const, pin: QPU_PAYLOAD_PIN },
   { id: 'payload', package: 'payload', role: 'cms', visible: false as const, pin: QPU_PAYLOAD_PIN },
 ] as const
 
@@ -231,7 +232,7 @@ export const QPU_HOLOGRAM_POINT_SCRIPTS = {
 export const QPU_HOLOGRAM_SCRIPT_COMMANDS = {
   prepare: 'tsc -p tsconfig.json',
   build: 'tsc -p tsconfig.json',
-  'docs:build': 'vitepress build docs',
+  'docs:build': 'npm run build && node dist/gen-readme.js --site',
   ship: 'npm run build && npm run docs:build && npx wrangler deploy',
 } as const
 
@@ -243,7 +244,7 @@ export const QPU_HOLOGRAM_CONSOLES = ['qpu', 'lean', 'unreal'] as const
 export type QpuHologramConsoleId = (typeof QPU_HOLOGRAM_CONSOLES)[number]
 
 /**
- * Kernel packages are Payload VitePress plugins. Official Payload plugins stay fused.
+ * Kernel packages are Payload UI plugins. Official Payload plugins stay fused.
  * Mount at will. GraphQL stays off.
  */
 export const QPU_REPLICA_PLUGINS = [
@@ -279,8 +280,8 @@ export const qpuHologramPluginOf = (mounted = false, script: QpuHologramConsoleI
   script,
   command: QPU_HOLOGRAM_CONSOLE_COMMAND,
   payload: true as const,
-  vitepress: true as const,
-  firmware: 'vitepress' as const,
+  payloadUi: true as const,
+  firmware: 'payload-ui' as const,
   find: QPU_PAYLOAD_API.find,
   graphql: false as const,
   mounted,
@@ -302,8 +303,8 @@ export const qpuHologramPluginHolds = (p = qpuHologramPluginOf()): boolean =>
   p.script === 'qpu' &&
   p.command === QPU_HOLOGRAM_CONSOLE_COMMAND &&
   p.payload === true &&
-  p.vitepress === true &&
-  p.firmware === 'vitepress' &&
+  p.payloadUi === true &&
+  p.firmware === 'payload-ui' &&
   p.find === QPU_PAYLOAD_API.find &&
   p.graphql === false &&
   pluginMountedOf(p.mounted) &&
@@ -323,8 +324,8 @@ export const qpuReplicaPluginOf = (id: QpuReplicaId, mounted = false) => {
     script: row.id,
     command: QPU_HOLOGRAM_CONSOLE_COMMAND,
     payload: true as const,
-    vitepress: true as const,
-    firmware: 'vitepress' as const,
+    payloadUi: true as const,
+    firmware: 'payload-ui' as const,
     find: QPU_PAYLOAD_API.find,
     graphql: false as const,
     mounted,
@@ -351,8 +352,8 @@ export const qpuReplicaPluginsHolds = (rows = qpuReplicaPluginsOf()): boolean =>
       p.script === stamp.id &&
       p.command === QPU_HOLOGRAM_CONSOLE_COMMAND &&
       p.payload === true &&
-      p.vitepress === true &&
-      p.firmware === 'vitepress' &&
+      p.payloadUi === true &&
+      p.firmware === 'payload-ui' &&
       p.find === QPU_PAYLOAD_API.find &&
       p.graphql === false &&
       pluginMountedOf(p.mounted) &&
@@ -424,7 +425,7 @@ export const qpuCapacityWavesOf = (mounted = false) => {
         mounted,
         will: true as const,
         payload: true as const,
-        vitepress: true as const,
+        payloadUi: true as const,
         hardware: 'any' as const,
         binds: false as const,
         seat: qpuSeatOf().seat,
@@ -471,7 +472,7 @@ export const qpuCapacityWavesHolds = (w = qpuCapacityWavesOf()): boolean =>
       pluginMountedOf(h.mounted) &&
       h.will === true &&
       h.payload === true &&
-      h.vitepress === true &&
+      h.payloadUi === true &&
       h.hardware === 'any' &&
       h.binds === false &&
       h.fetches === 0 &&
@@ -512,7 +513,7 @@ export const qpuHologramScriptsHolds = (rows = qpuHologramScriptsOf()): boolean 
 }
 
 export const qpuFirmwareOf = () => ({
-  name: 'vitepress' as const,
+  name: 'payload-ui' as const,
   role: 'hologram' as const,
   visible: false as const,
   assets: QPU_ASSETS,
@@ -526,7 +527,7 @@ export const qpuFirmwareOf = () => ({
 })
 
 export const qpuFirmwareHolds = (fw = qpuFirmwareOf()): boolean =>
-  fw.name === 'vitepress' &&
+  fw.name === 'payload-ui' &&
   fw.role === 'hologram' &&
   fw.visible === false &&
   fw.assets === QPU_ASSETS &&
@@ -616,7 +617,8 @@ export const qpuPayloadHolds = (p = qpuPayloadOf()): boolean =>
   p.teleport.dimensions.combos === QPU_DOORS * RAYS &&
   p.teleport.dimensions.trinity === TRINITY &&
   p.teleport.dimensions.hex === HEXBIT_STATES &&
-  p.api.vitepress === 'loader' &&
+  p.api.ui === 'payload-ui' &&
+  p.api.hooks === 'afterChange' &&
   p.api.local === 'crud' &&
   p.api.http === 'rest' &&
   p.api.graphql === false &&
@@ -625,23 +627,23 @@ export const qpuPayloadHolds = (p = qpuPayloadOf()): boolean =>
   !p.packages.some((n) => n.includes('graphql')) &&
   !p.plugins.some((row) => row.package.includes('graphql'))
 
-/** One config for typescript, VitePress hologram, Payload CMS, wrangler, and Node. Replica name/title/host stay out. */
+/** One config for typescript, Payload UI hologram, Payload CMS, wrangler, and Node. Replica name/title/host stay out. */
 export const qpuConfigOf = () => {
   const href = new URL('/config', `${ORIGIN}/`).href
   const pinNames = Object.keys(QPU_CONFIG_PINS)
   const door = new URL(href)
   const firmware = qpuFirmwareOf()
   const payload = qpuPayloadOf()
-  const workerFrameworks = QPU_FRAMEWORKS.filter((f) => f.id !== 'payload')
+  const workerFrameworks = QPU_FRAMEWORKS.filter((f) => f.id !== 'payload' && f.id !== 'payload-ui')
   const holds =
     workerFrameworks.length === QPU_DEV_PACKAGES.length &&
     workerFrameworks.every((f) => (QPU_DEV_PACKAGES as readonly string[]).includes(f.package)) &&
     pinNames.length === QPU_DEV_PACKAGES.length &&
     QPU_DEV_PACKAGES.every((n) => pinNames.includes(n)) &&
-    QPU_FRAMEWORKS.some((f) => f.id === 'vitepress' && f.role === 'hologram') &&
+    QPU_FRAMEWORKS.some((f) => f.id === 'payload-ui' && f.role === 'hologram') &&
     QPU_FRAMEWORKS.some((f) => f.id === 'payload' && f.role === 'cms') &&
     QPU_EDITORS.length === 2 &&
-    QPU_EDITORS[0]?.id === 'vitepress' &&
+    QPU_EDITORS[0]?.id === 'payload-ui' &&
     QPU_EDITORS[1]?.id === 'payload' &&
     QPU_EDITORS.every((e) => e.visible === false) &&
     QPU_SHARED.editors.length === QPU_EDITORS.length &&
@@ -687,13 +689,13 @@ export const qpuConfigOf = () => {
       editors: QPU_EDITORS.map((e) => e.id),
     },
     fuse: {
-      hologram: 'vitepress' as const,
+      hologram: 'payload-ui' as const,
       cms: 'payload' as const,
       editors: QPU_EDITORS.length,
       api: QPU_PAYLOAD_API.local,
     },
     typescript: { ...QPU_TSCONFIG },
-    vitepress: { name: firmware.name, role: firmware.role, visible: firmware.visible, assets: firmware.assets, pin: QPU_CONFIG_PINS.vitepress },
+    payloadUi: { name: firmware.name, role: firmware.role, visible: firmware.visible, assets: firmware.assets, pin: QPU_PAYLOAD_PIN },
     payload: {
       name: payload.name,
       role: payload.role,
@@ -729,9 +731,9 @@ export const qpuConfigHolds = (c = qpuConfigOf()): boolean =>
   c.when === 'never' &&
   c.seat === 'empty' &&
   c.node === QPU_NODE &&
-  c.vitepress.name === 'vitepress' &&
-  c.vitepress.role === 'hologram' &&
-  c.vitepress.visible === false &&
+  c.payloadUi.name === 'payload-ui' &&
+  c.payloadUi.role === 'hologram' &&
+  c.payloadUi.visible === false &&
   c.payload.name === 'payload' &&
   c.payload.role === 'cms' &&
   c.payload.visible === false &&
@@ -743,14 +745,14 @@ export const qpuConfigHolds = (c = qpuConfigOf()): boolean =>
   c.shared.node === c.node &&
   c.shared.assets === c.wrangler.assets &&
   c.shared.worker === c.wrangler.main &&
-  c.fuse.hologram === 'vitepress' &&
+  c.fuse.hologram === 'payload-ui' &&
   c.fuse.cms === 'payload' &&
   c.fuse.api === 'crud' &&
   c.fuse.editors === c.editors.length &&
   c.payload.api.graphql === false &&
   c.payload.api.local === 'crud' &&
   c.payload.api.http === 'rest' &&
-  c.shared.editors[0] === 'vitepress' &&
+  c.shared.editors[0] === 'payload-ui' &&
   c.shared.editors[1] === 'payload' &&
   new URL(c.href).hostname === QPU_CONFIG_HOST &&
   new URL(c.href).pathname === '/config'

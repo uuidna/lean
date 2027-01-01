@@ -87,7 +87,7 @@ const tools: McpTool[] = [
   },
 {
     name: 'qpu_tokens',
-    description: 'Hologram CSS tokens. Returns {--qpu-*}. VitePress --vp-* bind to these.',
+    description: 'Hologram CSS tokens. Returns {--qpu-*}. Payload UI binds to these.',
     inputSchema: { type: 'object', properties: {} },
     run: () => qpuTokensOf(),
   },

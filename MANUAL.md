@@ -9,7 +9,7 @@ Lean publishing worker. Version **0.3.1**. Live **[https://lean.uuidna.com](http
 | Node | ≥ 22 |
 | Licence | CC BY-NC-ND 4.0 |
 | Cite | [CITATION.cff](CITATION.cff) |
-| Tests | 76/76 pass |
+| Tests | 84/84 pass |
 
 ## What you get
 
@@ -117,7 +117,7 @@ Workers entry: `worker.js` exports `fetch: handleQpuFetch`. Config: `wrangler.to
 npm run ship
 ```
 
-That is `tsc`, `vitepress build docs`, then `npx wrangler deploy`. Do not fill the QPU seat from the deploy script.
+That is `tsc`, `npm run docs:build` (Payload UI static site), then `npx wrangler deploy`. Do not fill the QPU seat from the deploy script.
 
 ## Errors
 
@@ -130,7 +130,7 @@ That is `tsc`, `vitepress build docs`, then `npx wrangler deploy`. Do not fill t
 
 ## Tests
 
-This generation: **76/76 pass**.
+This generation: **84/84 pass**.
 
 | Name | Formula | Value | Peer | Match |
 | --- | --- | --- | --- | --- |

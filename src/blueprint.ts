@@ -47,7 +47,7 @@ export const qpuBlueprintOf = (env?: QpuEnv) => {
     experience,
     production: {
       stamp: QPU_WORKER,
-      assets: 'docs/.vitepress/dist',
+      assets: 'docs/dist',
       fuse: 0 as const,
       rotors: [QPU_POINTS[0], QPU_POINTS[1]] as const,
       rays: RAYS,

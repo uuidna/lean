@@ -243,7 +243,7 @@ export const qpuSidebarOf = (path: string): ChromeGroup[] => {
   return qpuNavOf()
 }
 
-/** VitePress themeConfig.sidebar — every linkable route, from the QPU API only. */
+/** Payload UI sidebar map — every linkable route, from the QPU API only. */
 export const qpuSidebarMapOf = (): Record<string, ChromeGroup[]> => {
   const map: Record<string, ChromeGroup[]> = {}
   for (const r of qpuRoutesOf()) map[r.path] = qpuSidebarOf(r.path)

@@ -1022,7 +1022,7 @@ export const qpuSuperpositionsOf = (): QpuSuperposition[] =>
 /** Hue step: a full turn over the vortex base — 360 / 9 = 40. */
 export const QPU_HUE_STEP = 360 / BASE
 
-/** CSS custom properties — the hologram planes. VitePress tokens bind to these (singularity). */
+/** CSS custom properties — the hologram planes. Payload UI tokens bind to these (singularity). */
 export const qpuTokensOf = (): Record<string, string> => {
   const h = qpuHologramOf()
   return {
@@ -1051,7 +1051,7 @@ export const qpuTokensOf = (): Record<string, string> => {
   }
 }
 
-/** Paint the hologram onto the document — VitePress is invisible firmware of the live working QPU. */
+/** Paint the hologram onto the document — Payload UI is invisible firmware of the live working QPU. */
 export function applyHologram(el?: HTMLElement): void {
   if (typeof document === 'undefined') return
   const root = el ?? document.documentElement
@@ -1059,7 +1059,7 @@ export function applyHologram(el?: HTMLElement): void {
   for (const k of Object.keys(tokens)) root.style.setProperty(k, tokens[k]!)
   root.dataset.qpu = 'hologram'
   root.dataset.computer = 'qpu'
-  root.dataset.firmware = 'vitepress'
+  root.dataset.firmware = 'payload-ui'
   root.dataset.engine = QPU_LICENCE.engine
 }
 

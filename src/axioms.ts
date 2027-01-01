@@ -138,7 +138,7 @@ export const qpuLeanAxiomsOf = () => {
     seat: qpuSeatOf().seat,
     axiom,
     editor: qpuSeatOf(),
-    firmware: 'vitepress' as const,
+    firmware: 'payload-ui' as const,
     engine: 'Lean axioms',
     streaming: { href },
     faces,

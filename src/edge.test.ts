@@ -112,3 +112,33 @@ test('GET /bindings and /environment are always fused', async () => {
   const home = await (await get('/')).json() as { environment: { fused: boolean } }
   assert.equal(home.environment.fused, true)
 })
+
+test('Payload hook cache epoch refresh works fail-closed and updates asset headers', async () => {
+  const env = {
+    PAYLOAD_CACHE_HOOK_SECRET: 'test-hook-secret',
+    ASSETS: {
+      fetch: async () => new Response('<html data-firmware="payload-ui">ok</html>', {
+        headers: { 'content-type': 'text/html' },
+      }),
+    },
+  }
+  const before = await (await get('/api/cache/epoch')).json() as { firmware: string; epoch: string }
+  assert.equal(before.firmware, 'payload-ui')
+  assert.equal((await get('/api/cache/refresh', { method: 'GET' }, env as never)).status, 405)
+  assert.equal((await get('/api/cache/refresh', { method: 'POST' }, env as never)).status, 401)
+  const refreshed = await get('/api/cache/refresh', {
+    method: 'POST',
+    headers: { 'x-payload-hook-secret': 'test-hook-secret', 'content-type': 'application/json' },
+    body: JSON.stringify({ collection: 'theorems' }),
+  }, env as never)
+  assert.equal(refreshed.status, 200)
+  assert.equal(refreshed.headers.get('x-qpu-payload-cache'), 'refreshed')
+  const body = await refreshed.json() as { ok: boolean; epoch: string; source: string }
+  assert.equal(body.ok, true)
+  assert.equal(body.source, 'theorems')
+  assert.notEqual(body.epoch, before.epoch)
+  const asset = await get('/', { headers: { accept: 'text/html' } }, env as never)
+  assert.equal(asset.headers.get('x-qpu-frontend'), 'payload-ui')
+  assert.equal(asset.headers.get('x-qpu-payload-cache'), 'hit')
+  assert.equal(asset.headers.get('x-qpu-payload-cache-epoch'), body.epoch)
+})

@@ -1,4 +1,4 @@
-// edge — THE QPU WORKER. JSON readings and VitePress hologram at https://lean.uuidna.com
+// edge — THE QPU WORKER. JSON readings and Payload UI hologram at https://lean.uuidna.com
 //
 // Same doors, two readings: Accept text/html → site; otherwise JSON.
 // Nav / sidebar / search are computed upon request. Seat stays empty.
@@ -53,6 +53,27 @@ const QPU_GET_HINT = '/ /seat /width /hologram /chip /merkaba /metrics /speed /f
 const wantsHtml = (request: Request): boolean =>
   (request.headers.get('accept') || '').includes('text/html')
 
+let payloadCacheCounter = 0
+let payloadCacheEpoch = 'payload-ui-v1'
+let payloadCacheRefreshedAt = ''
+
+export const qpuPayloadCacheOf = () => ({
+  firmware: 'payload-ui' as const,
+  epoch: payloadCacheEpoch,
+  refreshedAt: payloadCacheRefreshedAt || null,
+})
+
+export const bumpPayloadCacheEpoch = (source = 'payload-hook', now = Date.now()) => {
+  payloadCacheCounter += 1
+  payloadCacheEpoch = `payload-ui-${payloadCacheCounter}-${now.toString(36)}`
+  payloadCacheRefreshedAt = new Date(now).toISOString()
+  return {
+    epoch: payloadCacheEpoch,
+    refreshedAt: payloadCacheRefreshedAt,
+    source,
+  }
+}
+
 async function assetsOf(env: QpuEnv | undefined, request: Request): Promise<Response | null> {
   if (!env?.ASSETS) return null
   const asset = await env.ASSETS.fetch(request)
@@ -60,13 +81,16 @@ async function assetsOf(env: QpuEnv | undefined, request: Request): Promise<Resp
   const path = new URL(request.url).pathname
   if (/^\/assets\/.+\.[A-Za-z0-9_-]{6,}\.(js|css|woff2?)$/.test(path))
     headers.set('cache-control', 'public, max-age=31536000, immutable')
+  headers.set('x-qpu-frontend', 'payload-ui')
+  headers.set('x-qpu-payload-cache', 'hit')
+  headers.set('x-qpu-payload-cache-epoch', payloadCacheEpoch)
   headers.set('access-control-allow-origin', '*')
   return new Response(asset.body, { status: asset.status, headers })
 }
 
 export { qpuDiscoveryOf } from './discovery.js'
 
-/** handleQpuFetch(request, env?) → JSON reading or VitePress hologram. Workers-safe. */
+/** handleQpuFetch(request, env?) → JSON reading or Payload UI hologram. Workers-safe. */
 export async function handleQpuFetch(request: Request, env?: QpuEnv): Promise<Response> {
   const url = new URL(request.url)
   const host = url.hostname.toLowerCase()
@@ -116,6 +140,49 @@ export async function handleQpuFetch(request: Request, env?: QpuEnv): Promise<Re
     const out = await handleQpuMcpRpc(msg as never, env)
     if (out === null) return new Response(null, { status: 202, headers: cors })
     return json(out)
+  }
+
+  if (url.pathname === '/api/cache/refresh') {
+    if (request.method !== 'POST')
+      return json({ ok: false, error: 'POST to refresh Payload UI cache epoch' }, 405)
+    const expected = (env as Record<string, unknown> | undefined)?.PAYLOAD_CACHE_HOOK_SECRET
+    if (typeof expected === 'string' && expected.length > 0) {
+      const provided = request.headers.get('x-payload-hook-secret')
+      const auth = request.headers.get('authorization')
+      if (provided !== expected && auth !== `Bearer ${expected}`)
+        return json({ ok: false, error: 'unauthorized payload cache refresh hook' }, 401)
+    }
+    let body: { source?: string; collection?: string } = {}
+    try {
+      const textBody = await request.text()
+      if (textBody.trim()) body = JSON.parse(textBody) as { source?: string; collection?: string }
+    } catch {
+      body = {}
+    }
+    const state = bumpPayloadCacheEpoch(body.source || body.collection || 'payload-hook')
+    return new Response(JSON.stringify({ ok: true, ...state }), {
+      status: 200,
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        'cache-control': 'no-store',
+        'x-qpu-frontend': 'payload-ui',
+        'x-qpu-payload-cache': 'refreshed',
+        'x-qpu-payload-cache-epoch': state.epoch,
+        ...cors,
+      },
+    })
+  }
+  if (url.pathname === '/api/cache/epoch' && request.method === 'GET') {
+    return new Response(JSON.stringify(qpuPayloadCacheOf()), {
+      status: 200,
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        'cache-control': 'no-store',
+        'x-qpu-frontend': 'payload-ui',
+        'x-qpu-payload-cache-epoch': payloadCacheEpoch,
+        ...cors,
+      },
+    })
   }
 
   if (request.method !== 'GET')
