@@ -1,4 +1,4 @@
-// firmware — VitePress hologram from the occupancy config stamp. Host is Lean.
+// firmware — Payload UI hologram from the occupancy config stamp. Host is Lean.
 import './licence.js'
 import { QPU_HOST } from './hologram.js'
 import {

@@ -6,31 +6,40 @@ import { QPU_HOST } from './hologram.js'
 import { QPU_WORKER } from './blueprint.js'
 import { handleQpuFetch } from './edge.js'
 import { qpuSeoAuditOf } from './seo.js'
-import { qpuLeanPageMarkdownOf } from './pages.js'
+import { qpuLeanPageMarkdownOf, qpuLeanPayloadHtmlOf } from './pages.js'
 
 const ROOT = join(import.meta.dirname, '..')
 const wrangler = readFileSync(join(ROOT, 'wrangler.toml'), 'utf8')
-const config = readFileSync(join(ROOT, 'docs/.vitepress/config.ts'), 'utf8')
-const theme = readFileSync(join(ROOT, 'docs/.vitepress/theme/index.ts'), 'utf8')
+const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as {
+  scripts: Record<string, string>
+  bin?: Record<string, string>
+  dependencies?: Record<string, string>
+  devDependencies?: Record<string, string>
+}
 
-test('wrangler ASSETS bind the VitePress hologram', () => {
+test('wrangler ASSETS bind the Payload UI hologram without VitePress', () => {
   assert.equal(QPU_HOST, 'lean.uuidna.com')
   assert.equal(QPU_WORKER, 'uuidna-lean')
   assert.match(wrangler, /^name = "uuidna-lean"/m)
+  assert.match(wrangler, /directory = "\.\/docs\/dist"/)
   assert.match(wrangler, /run_worker_first = \[/)
   assert.match(wrangler, /"!\/assets\/\*"/)
   assert.match(wrangler, /binding = "ASSETS"/)
   assert.match(wrangler, /QPU_HOST = "lean\.uuidna\.com"/)
+  assert.equal(existsSync(join(ROOT, 'docs/.vitepress')), false)
+  assert.equal(pkg.dependencies?.vitepress, undefined)
+  assert.equal(pkg.devDependencies?.vitepress, undefined)
 })
 
-test('VitePress uses documented local search fused with constructor frontmatter', () => {
-  assert.match(config, /search:\s*\{\s*provider:\s*'local'/)
-  assert.match(config, /qpuLeanFrontmatterOf/)
-  assert.doesNotMatch(config, /frontmatter\.reading/)
-  assert.doesNotMatch(config, /handleQpuFetch/)
-  assert.match(theme, /vitepress\/theme/)
-  assert.doesNotMatch(theme, /Layout/)
-  assert.equal(existsSync(join(ROOT, 'docs/.vitepress/theme/Search.vue')), false)
+test('Payload UI renderer produces semantic HTML with SEO head and hologram firmware marker', () => {
+  const html = qpuLeanPayloadHtmlOf('/')
+  assert.match(html, /data-firmware="payload-ui"/)
+  assert.match(html, /<main id="main">/)
+  assert.match(html, /<link rel="stylesheet" href="\/assets\/payload-ui\.css">/)
+  assert.match(html, /<link rel="canonical"/)
+  assert.ok(existsSync(join(ROOT, 'docs/dist/index.html')))
+  assert.ok(existsSync(join(ROOT, 'docs/dist/theorems.html')))
+  assert.match(readFileSync(join(ROOT, 'docs/dist/index.html'), 'utf8'), /data-firmware="payload-ui"/)
 })
 
 test('docs markdown is frontmatter plus the inline constructor doc', () => {
@@ -55,17 +64,19 @@ test('docs markdown is frontmatter plus the inline constructor doc', () => {
   assert.ok(qpuLeanPageMarkdownOf('/theorems').includes('```ts'))
 })
 
-test('edge fuses HTML to ASSETS and JSON when Accept is not html', async () => {
+test('edge fuses HTML to ASSETS with Payload UI cache epoch headers and JSON when Accept is not html', async () => {
   const env = {
     ASSETS: {
-      fetch: async () => new Response('<html data-firmware="vitepress">hologram</html>', {
+      fetch: async () => new Response('<html data-firmware="payload-ui">hologram</html>', {
         headers: { 'content-type': 'text/html' },
       }),
     },
   }
   const html = await handleQpuFetch(new Request(`https://${QPU_HOST}/`, { headers: { accept: 'text/html' } }), env)
   assert.equal(html.status, 200)
-  assert.match(await html.text(), /data-firmware="vitepress"/)
+  assert.equal(html.headers.get('x-qpu-frontend'), 'payload-ui')
+  assert.ok(html.headers.get('x-qpu-payload-cache-epoch'))
+  assert.match(await html.text(), /data-firmware="payload-ui"/)
   const json = await handleQpuFetch(new Request(`https://${QPU_HOST}/`))
   assert.match(json.headers.get('content-type') ?? '', /json/)
   const body = await json.json() as { host: string; machine: { seat: { seat: string } } }
@@ -73,16 +84,12 @@ test('edge fuses HTML to ASSETS and JSON when Accept is not html', async () => {
   assert.equal(body.machine.seat.seat, 'empty')
 })
 
-test('SEO audit stays clean beside the VitePress hologram', () => {
+test('SEO audit stays clean beside the Payload UI hologram', () => {
   const audit = qpuSeoAuditOf()
   assert.equal(audit.ok, true, JSON.stringify(audit.gaps))
 })
 
 test('namesake console involutes hologram ci', () => {
-  const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as {
-    scripts: Record<string, string>
-    bin?: Record<string, string>
-  }
   assert.equal(pkg.bin?.lean, './dist/mcp.js')
   assert.equal(pkg.scripts.lean, 'node dist/mcp.js')
   assert.equal(pkg.scripts.ci, 'npm run docs:build && npm test')

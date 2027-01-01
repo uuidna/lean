@@ -227,7 +227,7 @@ export const qpuLeanPublicationsOf = () => {
     media.elsewhere.every((row) => row.share === true && row.url === referer) &&
     QPU_PAYLOAD_API.find === 'payload.find' &&
     QPU_PAYLOAD_API.graphql === false &&
-    QPU_PAYLOAD_API.vitepress === 'loader' &&
+    QPU_PAYLOAD_API.ui === 'payload-ui' &&
     compile.seat === 'empty' &&
     qpuSeatOf().seat === 'empty' &&
     leads.length === STANDING.length &&

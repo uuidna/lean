@@ -1,4 +1,4 @@
-# https://lean.uuidna.com — JSON readings + VitePress hologram.
+# https://lean.uuidna.com — JSON readings + Payload UI hologram.
 # Bindings live in src/bindings/<provider>. QPU auto-recognizes and fuses the live env. Kind qpu never binds.
 name = "uuidna-lean"
 main = "worker.js"
@@ -11,7 +11,7 @@ pattern = "lean.uuidna.com"
 custom_domain = true
 
 [assets]
-directory = "./docs/.vitepress/dist"
+directory = "./docs/dist"
 binding = "ASSETS"
 run_worker_first = ["/*", "!/assets/*"]
 html_handling = "auto-trailing-slash"
